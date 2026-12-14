@@ -365,6 +365,13 @@ All secrets come from **environment variables** (see `backend/.env.example`); no
 | `CORS_ORIGINS` | Comma-separated allowed frontend origins | `http://localhost:4200` |
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | Razorpay test keys | empty |
 | `PORT` | HTTP port | `8083` |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Creates the first IT admin on startup (see below) | not set |
+
+### First admin account
+
+Self-registration (`/api/auth/register`) always creates a **customer**, and staff accounts can only be created by an IT admin. To get the first admin, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (8+ characters). On startup the app creates an `it_admin` user with those credentials **only if that email does not exist yet**; existing accounts are never modified, so restarts are safe.
+
+Log in with that account, then create staff users (`finance`, `product`, `support`, `it_admin`) from the **Employees** page or with `POST /api/admin/users`.
 
 ### 4. Run
 
